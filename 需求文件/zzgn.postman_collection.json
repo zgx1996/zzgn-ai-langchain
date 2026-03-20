@@ -1,0 +1,337 @@
+{
+  "info": {
+    "_postman_id": "706acbc7-d8e4-4d11-8e9b-0a71dccbe301",
+    "name": "zzgn",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "_exporter_id": "1823658",
+    "_collection_link": "https://go.postman.co/collection/1823658-706acbc7-d8e4-4d11-8e9b-0a71dccbe301?source=collection_link"
+  },
+  "item": [
+    {
+      "name": "资源相关接口",
+      "item": [
+        {
+          "name": "获取所有的模型数据",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{baseUrl}}/models/getAllModelFiles",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "models",
+                "getAllModelFiles"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "获取关系数据",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"sortParams\": [\r\n        {\r\n            \"property\": \"createTime\",\r\n            \"isDesc\": false\r\n        }\r\n    ],\r\n    \"conditionParams\": []\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/zzgnBase/relTypeManage/queryRelTypeManage",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "zzgnBase",
+                "relTypeManage",
+                "queryRelTypeManage"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "增加装备",
+      "item": [
+        {
+          "name": "增加对象",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"type\": \"car\",\r\n    \"name\": \"运输车\"\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/objs/addObj",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "objs",
+                "addObj"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "增加实体_车辆",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"objId\": \"f3f0c9803e394cb5a47da321e5005908\",\r\n    \"entiesJson\": [\r\n        {\r\n            \"eid\": \"de34223ad6124739832db851592034a8\",\r\n            \"jsonobj\": {\r\n                \"id\": \"de34223ad6124739832db851592034a8\",\r\n                \"objId\": \"f3f0c9803e394cb5a47da321e5005908\",\r\n                \"type\": \"car\",\r\n                \"entityType\": \"OBJECT\",\r\n                \"properties\": {\r\n                    \"id\": \"de34223ad6124739832db851592034a8\",\r\n                    \"bindingParent\": false,\r\n                    \"startTime\": 1773793800000,\r\n                    \"endTime\": 1773880200000,\r\n                    \"show\": true,\r\n                    \"modelType\": \"gltf\",\r\n                    \"name\": \"运输车\",\r\n                    \"showName\": true,\r\n                    \"alpha\": 1,\r\n                    \"redBlueProperty\": \"red\",\r\n                    \"position\": {\r\n                        \"x\": -2477131.1471302584,\r\n                        \"y\": 3796452.7172973286,\r\n                        \"z\": 4453262.506278083\r\n                    },\r\n                    \"fontSize\": 14,\r\n                    \"classify\": \"\",\r\n                    \"modelFile\": \"007c7f3111eba13f\",\r\n                    \"scale\": 1,\r\n                    \"maximumScale\": 20000,\r\n                    \"minimumPixelSize\": 0,\r\n                    \"showPath\": true,\r\n                    \"heightReference\": \"CLAMP_TO_GROUND\",\r\n                    \"routePoints\": [\r\n                        {\r\n                            \"id\": \"5fedf68257d344529b983b1c05177184\",\r\n                            \"speed\": 100,\r\n                            \"x\": -2477131.1471302584,\r\n                            \"y\": 3796452.7172973286,\r\n                            \"z\": 4453262.506278083\r\n                        }\r\n                    ],\r\n                    \"routeWidth\": 1,\r\n                    \"routeColor\": \"rgb(255,0,0)\",\r\n                    \"enableEmphasis\": false,\r\n                    \"emphasisDuration\": 1,\r\n                    \"protectionAmount\": 100,\r\n                    \"enableDamageEffect\": false,\r\n                    \"showRoutePoint\": true,\r\n                    \"particleStartTime\": 1773793800000,\r\n                    \"particleEndTime\": 1773880200000,\r\n                    \"visibleDistance\": 10000,\r\n                    \"clampToGround\": false,\r\n                    \"emitter\": \"circle\",\r\n                    \"emitterRadius\": 1,\r\n                    \"emitterAngle\": 30,\r\n                    \"emitterWidth\": 1,\r\n                    \"emitterHeight\": 1,\r\n                    \"emitterDepth\": 1,\r\n                    \"translateX\": 0,\r\n                    \"translateY\": 0,\r\n                    \"translateZ\": 0,\r\n                    \"scaleX\": 1,\r\n                    \"scaleY\": 1,\r\n                    \"scaleZ\": 1,\r\n                    \"heading\": 0,\r\n                    \"pitch\": 0,\r\n                    \"roll\": 0,\r\n                    \"loop\": true,\r\n                    \"lifetime\": 60,\r\n                    \"emissionRate\": 5,\r\n                    \"startScale\": 1,\r\n                    \"endScale\": 5,\r\n                    \"startColor\": \"rgb(255,255,255)\",\r\n                    \"endColor\": \"rgb(128,128,128)\",\r\n                    \"minimumImageSize\": 20,\r\n                    \"maximumImageSize\": 20,\r\n                    \"minimumSpeed\": 1,\r\n                    \"maximumSpeed\": 5,\r\n                    \"minimumParticleLife\": 1,\r\n                    \"maximumParticleLife\": 1,\r\n                    \"bursts\": [],\r\n                    \"modelHeading\": 0,\r\n                    \"modelPitch\": 0,\r\n                    \"modelRoll\": 0,\r\n                    \"showMarkPoint\": true,\r\n                    \"events\": [],\r\n                    \"domain\": \"land\",\r\n                    \"enablePatrol\": false,\r\n                    \"markerImage\": \"http://192.168.0.5:50009/img/icons/enties/car.svg\",\r\n                    \"objId\": \"f3f0c9803e394cb5a47da321e5005908\",\r\n                    \"type\": \"car\",\r\n                    \"modelId\": \"007c7f3111eba13f\",\r\n                    \"_dragType\": \"model\",\r\n                    \"color\": \"rgb(255,0,0)\"\r\n                }\r\n            }\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/entity/addOrUpdateEntity",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entity",
+                "addOrUpdateEntity"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "增加实体_飞机",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"objId\": \"f71834abc3ef4121b5fb667093238f5f\",\r\n    \"entiesJson\": [\r\n        {\r\n            \"eid\": \"f3c83847dec940fe8c7760ec08911f6c\",\r\n            \"jsonobj\": {\r\n                \"id\": \"f3c83847dec940fe8c7760ec08911f6c\",\r\n                \"objId\": \"f71834abc3ef4121b5fb667093238f5f\",\r\n                \"type\": \"fly\",\r\n                \"entityType\": \"OBJECT\",\r\n                \"properties\": {\r\n                    \"id\": \"f3c83847dec940fe8c7760ec08911f6c\",\r\n                    \"bindingParent\": false,\r\n                    \"startTime\": 1773793800000,\r\n                    \"endTime\": 1773880200000,\r\n                    \"show\": true,\r\n                    \"modelType\": \"gltf\",\r\n                    \"name\": \"客机\",\r\n                    \"showName\": true,\r\n                    \"alpha\": 1,\r\n                    \"redBlueProperty\": \"red\",\r\n                    \"position\": {\r\n                        \"x\": -2679847.1804193165,\r\n                        \"y\": 2197890.2380573153,\r\n                        \"z\": 5322892.596040117\r\n                    },\r\n                    \"fontSize\": 14,\r\n                    \"classify\": \"\",\r\n                    \"modelFile\": \"024e651480c078b2\",\r\n                    \"scale\": 1,\r\n                    \"maximumScale\": 20000,\r\n                    \"minimumPixelSize\": 0,\r\n                    \"showPath\": true,\r\n                    \"heightReference\": \"NONE\",\r\n                    \"routePoints\": [\r\n                        {\r\n                            \"id\": \"81f97dc65d094067acddb989349bc84b\",\r\n                            \"speed\": 800,\r\n                            \"x\": -2679847.1804193165,\r\n                            \"y\": 2197890.2380573153,\r\n                            \"z\": 5322892.596040117\r\n                        }\r\n                    ],\r\n                    \"routeWidth\": 1,\r\n                    \"routeColor\": \"rgb(255,0,0)\",\r\n                    \"enableEmphasis\": false,\r\n                    \"emphasisDuration\": 1,\r\n                    \"protectionAmount\": 100,\r\n                    \"enableDamageEffect\": false,\r\n                    \"showRoutePoint\": true,\r\n                    \"particleStartTime\": 1773793800000,\r\n                    \"particleEndTime\": 1773880200000,\r\n                    \"visibleDistance\": 10000,\r\n                    \"clampToGround\": false,\r\n                    \"emitter\": \"circle\",\r\n                    \"emitterRadius\": 1,\r\n                    \"emitterAngle\": 30,\r\n                    \"emitterWidth\": 1,\r\n                    \"emitterHeight\": 1,\r\n                    \"emitterDepth\": 1,\r\n                    \"translateX\": 0,\r\n                    \"translateY\": 0,\r\n                    \"translateZ\": 0,\r\n                    \"scaleX\": 1,\r\n                    \"scaleY\": 1,\r\n                    \"scaleZ\": 1,\r\n                    \"heading\": 0,\r\n                    \"pitch\": 0,\r\n                    \"roll\": 0,\r\n                    \"loop\": true,\r\n                    \"lifetime\": 60,\r\n                    \"emissionRate\": 5,\r\n                    \"startScale\": 1,\r\n                    \"endScale\": 5,\r\n                    \"startColor\": \"rgb(255,255,255)\",\r\n                    \"endColor\": \"rgb(128,128,128)\",\r\n                    \"minimumImageSize\": 20,\r\n                    \"maximumImageSize\": 20,\r\n                    \"minimumSpeed\": 1,\r\n                    \"maximumSpeed\": 5,\r\n                    \"minimumParticleLife\": 1,\r\n                    \"maximumParticleLife\": 1,\r\n                    \"bursts\": [],\r\n                    \"modelHeading\": 0,\r\n                    \"modelPitch\": 0,\r\n                    \"modelRoll\": 0,\r\n                    \"showMarkPoint\": true,\r\n                    \"events\": [],\r\n                    \"pathMaterial\": \"solidColor\",\r\n                    \"pathDuration\": 10,\r\n                    \"domain\": \"air\",\r\n                    \"markerImage\": \"http://192.168.0.5:50009/img/icons/enties/fly.svg\",\r\n                    \"objId\": \"f71834abc3ef4121b5fb667093238f5f\",\r\n                    \"type\": \"fly\",\r\n                    \"modelId\": \"024e651480c078b2\",\r\n                    \"_dragType\": \"model\",\r\n                    \"color\": \"rgb(255,0,0)\"\r\n                }\r\n            }\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/entity/addOrUpdateEntity",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entity",
+                "addOrUpdateEntity"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "增加实体_船只",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"objId\": \"5fe8845fc9d2451585a128f7fa1ddb9f\",\r\n    \"entiesJson\": [\r\n        {\r\n            \"eid\": \"41d221bcd2104885b3d7c8315597bee3\",\r\n            \"jsonobj\": {\r\n                \"id\": \"41d221bcd2104885b3d7c8315597bee3\",\r\n                \"objId\": \"5fe8845fc9d2451585a128f7fa1ddb9f\",\r\n                \"type\": \"boat\",\r\n                \"entityType\": \"OBJECT\",\r\n                \"properties\": {\r\n                    \"id\": \"41d221bcd2104885b3d7c8315597bee3\",\r\n                    \"bindingParent\": false,\r\n                    \"startTime\": 1773793800000,\r\n                    \"endTime\": 1773880200000,\r\n                    \"show\": true,\r\n                    \"modelType\": \"gltf\",\r\n                    \"name\": \"航母(2)\",\r\n                    \"showName\": true,\r\n                    \"alpha\": 1,\r\n                    \"redBlueProperty\": \"red\",\r\n                    \"position\": {\r\n                        \"x\": -1498370.0348185208,\r\n                        \"y\": 3764651.594493268,\r\n                        \"z\": 4893879.568664312\r\n                    },\r\n                    \"fontSize\": 14,\r\n                    \"classify\": \"\",\r\n                    \"modelFile\": \"10c9ea9faa2df507\",\r\n                    \"scale\": 1,\r\n                    \"maximumScale\": 20000,\r\n                    \"minimumPixelSize\": 0,\r\n                    \"showPath\": true,\r\n                    \"heightReference\": \"CLAMP_TO_GROUND\",\r\n                    \"routePoints\": [\r\n                        {\r\n                            \"id\": \"b7c57c4ac49c4dc89292ecd2b24645e5\",\r\n                            \"speed\": 60,\r\n                            \"x\": -1498370.0348185208,\r\n                            \"y\": 3764651.594493268,\r\n                            \"z\": 4893879.568664312\r\n                        }\r\n                    ],\r\n                    \"routeWidth\": 1,\r\n                    \"routeColor\": \"rgb(255,0,0)\",\r\n                    \"enableEmphasis\": false,\r\n                    \"emphasisDuration\": 1,\r\n                    \"protectionAmount\": 100,\r\n                    \"enableDamageEffect\": false,\r\n                    \"showRoutePoint\": true,\r\n                    \"particleStartTime\": 1773793800000,\r\n                    \"particleEndTime\": 1773880200000,\r\n                    \"visibleDistance\": 10000,\r\n                    \"clampToGround\": false,\r\n                    \"emitter\": \"circle\",\r\n                    \"emitterRadius\": 1,\r\n                    \"emitterAngle\": 30,\r\n                    \"emitterWidth\": 1,\r\n                    \"emitterHeight\": 1,\r\n                    \"emitterDepth\": 1,\r\n                    \"translateX\": 0,\r\n                    \"translateY\": 0,\r\n                    \"translateZ\": 0,\r\n                    \"scaleX\": 1,\r\n                    \"scaleY\": 1,\r\n                    \"scaleZ\": 1,\r\n                    \"heading\": 0,\r\n                    \"pitch\": 0,\r\n                    \"roll\": 0,\r\n                    \"loop\": true,\r\n                    \"lifetime\": 60,\r\n                    \"emissionRate\": 5,\r\n                    \"startScale\": 1,\r\n                    \"endScale\": 5,\r\n                    \"startColor\": \"rgb(255,255,255)\",\r\n                    \"endColor\": \"rgb(128,128,128)\",\r\n                    \"minimumImageSize\": 20,\r\n                    \"maximumImageSize\": 20,\r\n                    \"minimumSpeed\": 1,\r\n                    \"maximumSpeed\": 5,\r\n                    \"minimumParticleLife\": 1,\r\n                    \"maximumParticleLife\": 1,\r\n                    \"bursts\": [],\r\n                    \"modelHeading\": 0,\r\n                    \"modelPitch\": 0,\r\n                    \"modelRoll\": 0,\r\n                    \"showMarkPoint\": true,\r\n                    \"events\": [],\r\n                    \"domain\": \"ocean\",\r\n                    \"enablePatrol\": false,\r\n                    \"markerImage\": \"http://192.168.0.5:50009/img/icons/enties/boat.svg\",\r\n                    \"objId\": \"5fe8845fc9d2451585a128f7fa1ddb9f\",\r\n                    \"type\": \"boat\",\r\n                    \"modelId\": \"10c9ea9faa2df507\",\r\n                    \"_dragType\": \"model\",\r\n                    \"color\": \"rgb(255,0,0)\"\r\n                }\r\n            }\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/entity/addOrUpdateEntity",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entity",
+                "addOrUpdateEntity"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "增加实体_火箭",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"objId\": \"abcb491b72da4023af512021d9879072\",\r\n    \"entiesJson\": [\r\n        {\r\n            \"eid\": \"c3202343e9c2487e850bff232725e3eb\",\r\n            \"jsonobj\": {\r\n                \"id\": \"c3202343e9c2487e850bff232725e3eb\",\r\n                \"objId\": \"abcb491b72da4023af512021d9879072\",\r\n                \"type\": \"missile\",\r\n                \"entityType\": \"OBJECT\",\r\n                \"properties\": {\r\n                    \"id\": \"c3202343e9c2487e850bff232725e3eb\",\r\n                    \"bindingParent\": false,\r\n                    \"startTime\": 1773793800000,\r\n                    \"endTime\": 1773880200000,\r\n                    \"show\": true,\r\n                    \"modelType\": \"gltf\",\r\n                    \"name\": \"火箭\",\r\n                    \"showName\": true,\r\n                    \"alpha\": 1,\r\n                    \"redBlueProperty\": \"red\",\r\n                    \"position\": {\r\n                        \"x\": -2463177.6858065897,\r\n                        \"y\": 3070760.680893098,\r\n                        \"z\": 4987182.100856886\r\n                    },\r\n                    \"fontSize\": 14,\r\n                    \"classify\": \"\",\r\n                    \"modelFile\": \"5d0985de12dd436aa43245fcea102cd8\",\r\n                    \"scale\": 1,\r\n                    \"maximumScale\": 20000,\r\n                    \"minimumPixelSize\": 0,\r\n                    \"showPath\": true,\r\n                    \"heightReference\": \"NONE\",\r\n                    \"routePoints\": [\r\n                        {\r\n                            \"id\": \"54d1010403504195b478a1403f67339e\",\r\n                            \"speed\": 0,\r\n                            \"x\": -2463177.6858065897,\r\n                            \"y\": 3070760.680893098,\r\n                            \"z\": 4987182.100856886\r\n                        },\r\n                        {\r\n                            \"id\": \"ec41648e9a8744a5bda7dbae4dc9ace5\",\r\n                            \"speed\": 3,\r\n                            \"x\": -2463200.850094025,\r\n                            \"y\": 3070789.5590302567,\r\n                            \"z\": 4987229.318109897\r\n                        },\r\n                        {\r\n                            \"id\": \"fc717b4b221049edba631036f54fa314\",\r\n                            \"speed\": 10,\r\n                            \"x\": -2463235.596525178,\r\n                            \"y\": 3070832.876235995,\r\n                            \"z\": 4987300.143989412\r\n                        },\r\n                        {\r\n                            \"id\": \"e61bd7cbfb5749c7a97e4ed0c6ff927c\",\r\n                            \"speed\": 20,\r\n                            \"x\": -2463254.9000980407,\r\n                            \"y\": 3070856.941350294,\r\n                            \"z\": 4987339.491700254\r\n                        },\r\n                        {\r\n                            \"id\": \"1e00df364f5a4bcbb6fb7d428687a4db\",\r\n                            \"speed\": 40,\r\n                            \"x\": -2463293.5072437664,\r\n                            \"y\": 3070905.071578892,\r\n                            \"z\": 4987418.187121939\r\n                        },\r\n                        {\r\n                            \"id\": \"9c2df0e7efb34f55943597fe2a8fe5d6\",\r\n                            \"speed\": 80,\r\n                            \"x\": -2463447.935826668,\r\n                            \"y\": 3071097.5924932836,\r\n                            \"z\": 4987732.968808675\r\n                        },\r\n                        {\r\n                            \"id\": \"561ead5f495b4e44b6c9514a70514c1d\",\r\n                            \"speed\": 120,\r\n                            \"x\": -2463563.757263845,\r\n                            \"y\": 3071241.9831790775,\r\n                            \"z\": 4987969.055073727\r\n                        },\r\n                        {\r\n                            \"id\": \"4cc39637c3e84bc594989d4ca67c9105\",\r\n                            \"speed\": 300,\r\n                            \"x\": -2463949.8287210995,\r\n                            \"y\": 3071723.2854650575,\r\n                            \"z\": 4988756.0092905685\r\n                        },\r\n                        {\r\n                            \"id\": \"bc0dce7411e1412c8a508091f27b8ce3\",\r\n                            \"speed\": 450,\r\n                            \"x\": -2464721.9716356094,\r\n                            \"y\": 3072685.8900370174,\r\n                            \"z\": 4990329.91772425\r\n                        },\r\n                        {\r\n                            \"id\": \"dea7b16f493a4da780f380b2b71248df\",\r\n                            \"speed\": 500,\r\n                            \"x\": -2465494.114550119,\r\n                            \"y\": 3073648.4946089773,\r\n                            \"z\": 4991903.826157932\r\n                        },\r\n                        {\r\n                            \"id\": \"cd96b20875c74996901efc6a6ca56971\",\r\n                            \"speed\": 800,\r\n                            \"x\": -2466652.3289218834,\r\n                            \"y\": 3075092.401466917,\r\n                            \"z\": 4994264.688808454\r\n                        },\r\n                        {\r\n                            \"id\": \"596866fcb83c4db19b2d0a740e73d5de\",\r\n                            \"speed\": 1000,\r\n                            \"x\": -2467810.543293648,\r\n                            \"y\": 3076536.308324856,\r\n                            \"z\": 4996625.551458977\r\n                        },\r\n                        {\r\n                            \"id\": \"fb4325c1b20a4a67b083f36b09b15487\",\r\n                            \"speed\": 7000,\r\n                            \"x\": -2474759.829524236,\r\n                            \"y\": 3085199.7494724942,\r\n                            \"z\": 5010790.727362113\r\n                        },\r\n                        {\r\n                            \"id\": \"228f47995b424d36a3603a886a5440b8\",\r\n                            \"speed\": 10000,\r\n                            \"x\": -2521088.40439482,\r\n                            \"y\": 3142956.02379008,\r\n                            \"z\": 5105225.2333830185\r\n                        }\r\n                    ],\r\n                    \"routeWidth\": 1,\r\n                    \"routeColor\": \"rgb(255,0,0)\",\r\n                    \"enableEmphasis\": false,\r\n                    \"emphasisDuration\": 1,\r\n                    \"protectionAmount\": 100,\r\n                    \"enableDamageEffect\": false,\r\n                    \"showRoutePoint\": true,\r\n                    \"particleStartTime\": 1773793800000,\r\n                    \"particleEndTime\": 1773880200000,\r\n                    \"visibleDistance\": 10000,\r\n                    \"clampToGround\": false,\r\n                    \"emitter\": \"circle\",\r\n                    \"emitterRadius\": 1,\r\n                    \"emitterAngle\": 30,\r\n                    \"emitterWidth\": 1,\r\n                    \"emitterHeight\": 1,\r\n                    \"emitterDepth\": 1,\r\n                    \"translateX\": 0,\r\n                    \"translateY\": 0,\r\n                    \"translateZ\": 0,\r\n                    \"scaleX\": 1,\r\n                    \"scaleY\": 1,\r\n                    \"scaleZ\": 1,\r\n                    \"heading\": 0,\r\n                    \"pitch\": 0,\r\n                    \"roll\": 0,\r\n                    \"loop\": true,\r\n                    \"lifetime\": 60,\r\n                    \"emissionRate\": 5,\r\n                    \"startScale\": 1,\r\n                    \"endScale\": 5,\r\n                    \"startColor\": \"rgb(255,255,255)\",\r\n                    \"endColor\": \"rgb(128,128,128)\",\r\n                    \"minimumImageSize\": 20,\r\n                    \"maximumImageSize\": 20,\r\n                    \"minimumSpeed\": 1,\r\n                    \"maximumSpeed\": 5,\r\n                    \"minimumParticleLife\": 1,\r\n                    \"maximumParticleLife\": 1,\r\n                    \"bursts\": [],\r\n                    \"modelHeading\": 0,\r\n                    \"modelPitch\": 0,\r\n                    \"modelRoll\": 0,\r\n                    \"showMarkPoint\": true,\r\n                    \"events\": [],\r\n                    \"pathMaterial\": \"solidColor\",\r\n                    \"pathDuration\": 10,\r\n                    \"domain\": \"\",\r\n                    \"ammoAmount\": 500,\r\n                    \"cep\": 10,\r\n                    \"splashRadius\": 1000,\r\n                    \"markerImage\": \"http://192.168.0.5:50009/img/icons/enties/missile.svg\",\r\n                    \"missileType\": \"rocket\",\r\n                    \"objId\": \"abcb491b72da4023af512021d9879072\",\r\n                    \"type\": \"missile\",\r\n                    \"modelId\": \"5d0985de12dd436aa43245fcea102cd8\",\r\n                    \"_dragType\": \"model\",\r\n                    \"color\": \"rgb(255,0,0)\"\r\n                }\r\n            }\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/entity/addOrUpdateEntity",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entity",
+                "addOrUpdateEntity"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "增加实体_卫星",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"objId\": \"2ef3ab3e2ec74181a620593ef166c095\",\r\n    \"entiesJson\": [\r\n        {\r\n            \"eid\": \"c868b9cb24ad4adf8fd051d6657e9d32\",\r\n            \"jsonobj\": {\r\n                \"id\": \"c868b9cb24ad4adf8fd051d6657e9d32\",\r\n                \"objId\": \"2ef3ab3e2ec74181a620593ef166c095\",\r\n                \"type\": \"satelite\",\r\n                \"entityType\": \"OBJECT\",\r\n                \"properties\": {\r\n                    \"id\": \"c868b9cb24ad4adf8fd051d6657e9d32\",\r\n                    \"bindingParent\": false,\r\n                    \"startTime\": 1773793800000,\r\n                    \"endTime\": 1773880200000,\r\n                    \"show\": true,\r\n                    \"modelType\": \"gltf\",\r\n                    \"name\": \"卫星\",\r\n                    \"showName\": true,\r\n                    \"alpha\": 1,\r\n                    \"redBlueProperty\": \"red\",\r\n                    \"position\": {\r\n                        \"x\": -3968971.09912136,\r\n                        \"y\": 3143546.023683656,\r\n                        \"z\": 3847089.629682459\r\n                    },\r\n                    \"fontSize\": 14,\r\n                    \"classify\": \"\",\r\n                    \"modelFile\": \"9c20b671553a32b2\",\r\n                    \"scale\": 1,\r\n                    \"maximumScale\": 20000,\r\n                    \"minimumPixelSize\": 0,\r\n                    \"showPath\": true,\r\n                    \"heightReference\": \"NONE\",\r\n                    \"routePoints\": [],\r\n                    \"routeWidth\": 1,\r\n                    \"routeColor\": \"rgb(255,0,0)\",\r\n                    \"enableEmphasis\": false,\r\n                    \"emphasisDuration\": 1,\r\n                    \"protectionAmount\": 100,\r\n                    \"enableDamageEffect\": false,\r\n                    \"showRoutePoint\": true,\r\n                    \"particleStartTime\": 1773793800000,\r\n                    \"particleEndTime\": 1773880200000,\r\n                    \"visibleDistance\": 10000,\r\n                    \"clampToGround\": false,\r\n                    \"emitter\": \"circle\",\r\n                    \"emitterRadius\": 1,\r\n                    \"emitterAngle\": 30,\r\n                    \"emitterWidth\": 1,\r\n                    \"emitterHeight\": 1,\r\n                    \"emitterDepth\": 1,\r\n                    \"translateX\": 0,\r\n                    \"translateY\": 0,\r\n                    \"translateZ\": 0,\r\n                    \"scaleX\": 1,\r\n                    \"scaleY\": 1,\r\n                    \"scaleZ\": 1,\r\n                    \"heading\": 0,\r\n                    \"pitch\": 0,\r\n                    \"roll\": 0,\r\n                    \"loop\": true,\r\n                    \"lifetime\": 60,\r\n                    \"emissionRate\": 5,\r\n                    \"startScale\": 1,\r\n                    \"endScale\": 5,\r\n                    \"startColor\": \"rgb(255,255,255)\",\r\n                    \"endColor\": \"rgb(128,128,128)\",\r\n                    \"minimumImageSize\": 20,\r\n                    \"maximumImageSize\": 20,\r\n                    \"minimumSpeed\": 1,\r\n                    \"maximumSpeed\": 5,\r\n                    \"minimumParticleLife\": 1,\r\n                    \"maximumParticleLife\": 1,\r\n                    \"bursts\": [],\r\n                    \"modelHeading\": 0,\r\n                    \"modelPitch\": 0,\r\n                    \"modelRoll\": 0,\r\n                    \"showMarkPoint\": true,\r\n                    \"events\": [],\r\n                    \"pathMaterial\": \"solidColor\",\r\n                    \"pathDuration\": 10,\r\n                    \"domain\": \"sky\",\r\n                    \"markerImage\": \"http://192.168.0.5:50009/img/icons/enties/satelite.svg\",\r\n                    \"selfDefine\": 1,\r\n                    \"meanMotion\": 15.54222906,\r\n                    \"eccentricity\": 0.000688,\r\n                    \"inclination\": 51.642,\r\n                    \"argumentOfPerigee\": 308.3866,\r\n                    \"raan\": 129.6155,\r\n                    \"anomaly\": 194.6632,\r\n                    \"objId\": \"2ef3ab3e2ec74181a620593ef166c095\",\r\n                    \"type\": \"satelite\",\r\n                    \"modelId\": \"9c20b671553a32b2\",\r\n                    \"_dragType\": \"model\",\r\n                    \"color\": \"rgb(255,0,0)\"\r\n                }\r\n            }\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/entity/addOrUpdateEntity",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entity",
+                "addOrUpdateEntity"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "更新路径",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"objId\": \"f3f0c9803e394cb5a47da321e5005908\",\r\n    \"points\": [\r\n        {\r\n            \"id\": \"5fedf68257d344529b983b1c05177184\",\r\n            \"x\": -2477131.1471302584,\r\n            \"y\": 3796452.7172973286,\r\n            \"z\": 4453262.506278083,\r\n            \"speed\": 100\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/route/updatePoints",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "route",
+                "updatePoints"
+              ]
+            }
+          },
+          "response": []
+        },
+        {
+          "name": "增加实体与实体间的关系",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "body": {
+              "mode": "raw",
+              "raw": "{\r\n    \"objId\": \"cf2661d3d16049d68b40ad92f25158b4\",\r\n    \"entiesJson\": [\r\n        {\r\n            \"eid\": \"d0a85da342c44b0b972e2ec8f7bea162\",\r\n            \"jsonobj\": {\r\n                \"id\": \"d0a85da342c44b0b972e2ec8f7bea162\",\r\n                \"objId\": \"cf2661d3d16049d68b40ad92f25158b4\",\r\n                \"type\": \"relationLine\",\r\n                \"entityType\": \"OBJECT\",\r\n                \"properties\": {\r\n                    \"id\": \"d0a85da342c44b0b972e2ec8f7bea162\",\r\n                    \"bindingParent\": false,\r\n                    \"startTime\": 1773793800000,\r\n                    \"endTime\": 1773880200000,\r\n                    \"show\": true,\r\n                    \"modelType\": \"gltf\",\r\n                    \"name\": \"通信关系\",\r\n                    \"showName\": true,\r\n                    \"alpha\": 1,\r\n                    \"redBlueProperty\": \"red\",\r\n                    \"fontSize\": 14,\r\n                    \"classify\": \"\",\r\n                    \"arcType\": \"NONE\",\r\n                    \"width\": 10,\r\n                    \"positions\": [],\r\n                    \"solidColor\": \"rgb(255,0,0)\",\r\n                    \"fromEntityId\": \"de34223ad6124739832db851592034a8\",\r\n                    \"toEntityId\": \"58f636f963d7411c914dae00e2cbd7cc\",\r\n                    \"relationLineTypeId\": \"ee9eda546d264e5c8e3e76bb203c4dbc\",\r\n                    \"relationLineMaterial\": \"__polylineFlowLine\",\r\n                    \"relationLineColor\": \"#1EFF00\",\r\n                    \"duration\": 9,\r\n                    \"objId\": \"cf2661d3d16049d68b40ad92f25158b4\",\r\n                    \"isdel\": \"0\",\r\n                    \"creator\": null,\r\n                    \"createTime\": \"2024-04-25 15:17:00\",\r\n                    \"updater\": null,\r\n                    \"updateTime\": \"2024-04-25 15:17:00\",\r\n                    \"color\": \"#1EFF00\",\r\n                    \"fromObjId\": \"f3f0c9803e394cb5a47da321e5005908\",\r\n                    \"toObjId\": \"a7d9e6fb9091450abb1c017cfac03cca\",\r\n                    \"type\": \"relationLine\"\r\n                }\r\n            }\r\n        }\r\n    ]\r\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            },
+            "url": {
+              "raw": "{{baseUrl}}/entity/addOrUpdateEntity",
+              "host": [
+                "{{baseUrl}}"
+              ],
+              "path": [
+                "entity",
+                "addOrUpdateEntity"
+              ]
+            }
+          },
+          "response": []
+        }
+      ]
+    },
+    {
+      "name": "登录接口",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"account\": \"admin\",\r\n    \"pass\": \"123456\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/user/login",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "user",
+            "login"
+          ]
+        }
+      },
+      "response": []
+    },
+    {
+      "name": "新建方案接口",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "body": {
+          "mode": "raw",
+          "raw": "{\r\n    \"createDate\": \"2026-03-18 11:29:10\",\r\n    \"startTime\": 1773793800000,\r\n    \"endTime\": 1773880200000,\r\n    \"creator\": \"admin\",\r\n    \"title\": \"作战场景6\",\r\n    \"flowType\": \"OODA\",\r\n    \"timeType\": \"0\",\r\n    \"domain\": \"\",\r\n    \"quoteTemplateId\": \"\"\r\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{baseUrl}}/schema/save",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "schema",
+            "save"
+          ]
+        }
+      },
+      "response": []
+    }
+  ]
+}

@@ -1,0 +1,420 @@
+{
+                        "type": "object",
+                        "properties": {
+                            "id": {
+                                "type": "string",
+                                "description": "实体ID"
+                            },
+                            "objId": {
+                                "type": "string",
+                                "description": "对象ID"
+                            },
+                            "type": {
+                                "type": "string",
+                                "description": "类型",
+                                "default": "car",
+                                "enum": ["car","boat","fly","satelite","missile","junb","relationLine"]
+                            },
+                            "entityType": {
+                                "type": "string",
+                                "enum": ["OBJECT"],
+                                "default":"OBJECT"
+                            },
+                            "properties": {
+                                "type": "object",
+                                "properties": {
+                                    "id": {
+                                        "type": "string",
+                                        "description": "实体ID"
+                                    },
+                                    "bindingParent": {
+                                        "type": "boolean",
+                                        "description": "绑定的父级对象ID，常用于传感器中，传感器需要绑定到车辆，飞机等对象上"
+                                    },
+                                    "startTime": {
+                                        "type": "integer",
+                                        "description": "开始时间（时间戳形式）"
+                                    },
+                                    "endTime": {
+                                        "type": "integer",
+                                        "description": "结束时间（时间戳形式）"
+                                    },
+                                    "show": {
+                                        "type": "boolean",
+                                        "description": "是否显示",
+                                        "default": true
+                                    },
+                                    "modelType": {
+                                        "type": "string",
+                                        "enum": ["gltf", "glb"],
+                                        "default": "gltf"
+                                    },
+                                    "name": {
+                                        "type": "string",
+                                        "description": "名称"
+                                    },
+                                    "showName": {
+                                        "type": "boolean",
+                                        "description": "是否显示名称",
+                                        "default": true
+                                    },
+                                    "alpha": {
+                                        "type": "integer",
+                                        "description": "透明度",
+                                        "default": 1
+                                    },
+                                    "redBlueProperty": {
+                                        "type": "string",
+                                        "description": "红蓝方标识",
+                                        "enum": ["red", "blue"],
+                                        "default": "red"
+                                    },
+                                    "position": {
+                                        "type": "object",
+                                        "description": "装备部署的世界坐标",
+                                        "properties": {
+                                            "x": {
+                                                "type": "number",
+                                                "description": "装备部署的世界坐标中的x"
+                                            },
+                                            "y": {
+                                                "type": "number",
+                                                "description": "装备部署的世界坐标中的y"
+                                            },
+                                            "z": {
+                                                "type": "number",
+                                                "description": "装备部署的世界坐标中的z"
+                                            }
+                                        }
+                                    },
+                                    "fontSize": {
+                                        "type": "integer",
+                                        "description": "显示名称的字体大小",
+                                        "default": 14
+                                    },
+                                    "classify": {
+                                        "type": "string"
+                                    },
+                                    "modelFile": {
+                                        "type": "string",
+                                        "description": "模型的文件路径"
+                                    },
+                                    "scale": {
+                                        "type": "integer",
+                                        "description": "缩放比例",
+                                        "default": 1
+                                    },
+                                    "maximumScale": {
+                                        "type": "integer",
+                                        "description": "最大缩放值",
+                                        "default": 2000
+                                    },
+                                    "minimumPixelSize": {
+                                        "type": "integer",
+                                        "description": "最小缩放值",
+                                        "default": 0
+                                    },
+                                    "showPath": {
+                                        "type": "boolean",
+                                        "description": "是否展示路径",
+                                        "default": true
+                                    },
+                                    "heightReference": {
+                                        "type": "string",
+                                        "description": "高度的类型，如果是车辆默认就是贴地，CLAMP_TO_GROUND，飞机默认就是NONE",
+                                        "enum": ["CLAMP_TO_GROUND","NONE"]
+                                    },
+                                    "routePoints": {
+                                        "type": "array",
+                                        "description": "路径点数组",
+                                        "items": {
+                                            "type": "object",
+                                            "properties": {
+                                                "id": {
+                                                    "type": "string",
+                                                    "description": "路径点ID"
+                                                },
+                                                "speed": {
+                                                    "type": "integer",
+                                                    "description": "装备行动的速度"
+                                                },
+                                                "x": {
+                                                    "type": "number",
+                                                    "description": "装备部署的世界坐标中的x"
+                                                },
+                                                "y": {
+                                                    "type": "number",
+                                                    "description": "装备部署的世界坐标中的y"
+                                                },
+                                                "z": {
+                                                    "type": "number",
+                                                    "description": "装备部署的世界坐标中的y"
+                                                }
+                                            }
+                                        }
+                                    },
+                                    "routeWidth": {
+                                        "type": "integer",
+                                        "description": "装备路径线的显示宽度",
+                                        "default": 1
+                                    },
+                                    "routeColor": {
+                                        "type": "string",
+                                        "description": "装备路径线的显示颜色",
+                                        "default": "rgb(255,0,0)"
+                                    },
+                                    "enableEmphasis": {
+                                        "type": "boolean",
+                                        "description": "开启强调效果",
+                                        "default": false
+                                    },
+                                    "emphasisDuration": {
+                                        "type": "integer",
+                                        "description": "强调效果时长",
+                                        "default": 1
+                                    },
+                                    "protectionAmount": {
+                                        "type": "integer",
+                                        "description": "装备防护量",
+                                        "default": 100
+                                    },
+                                    "enableDamageEffect": {
+                                        "type": "boolean",
+                                        "description": "是否开启毁伤效果",
+                                        "default": false
+                                    },
+                                    "showRoutePoint": {
+                                        "type": "boolean",
+                                        "description": "是否展示路径点",
+                                        "default": true
+                                    },
+                                    "particleStartTime": {
+                                        "type": "integer",
+                                        "description": "粒子效果开始时间"
+                                    },
+                                    "particleEndTime": {
+                                        "type": "integer",
+                                        "description": "粒子效果结束时间"
+                                    },
+                                    "visibleDistance": {
+                                        "type": "integer",
+                                        "description": "毁伤效果可见距离",
+                                        "default": 10000
+                                    },
+                                    "clampToGround": {
+                                        "type": "boolean",
+                                        "description": "粒子效果是否贴地",
+                                        "default": false
+                                    },
+                                    "emitter": {
+                                        "type": "string",
+                                        "description": "发射器类型",
+                                        "default": "circle",
+                                        "enum": ["circle"]
+                                    },
+                                    "emitterRadius": {
+                                        "type": "integer",
+                                        "description": "发射半径",
+                                        "default": 1
+                                    },
+                                    "emitterAngle": {
+                                        "type": "integer",
+                                        "description": "发射器顶角",
+                                        "default": 30
+                                    },
+                                    "emitterWidth": {
+                                        "type": "integer",
+                                        "description": "发射器宽度",
+                                        "default": 1
+                                    },
+                                    "emitterHeight": {
+                                        "type": "integer",
+                                        "description": "发射器高度",
+                                        "default": 1
+                                    },
+                                    "emitterDepth": {
+                                        "type": "integer",
+                                        "description": "发射器长度",
+                                        "default": 1
+                                    },
+                                    "translateX": {
+                                        "type": "integer",
+                                        "description": "发射器X轴位置偏移大小",
+                                        "default": 0
+                                    },
+                                    "translateY": {
+                                        "type": "integer",
+                                        "description": "发射器Y轴位置偏移大小",
+                                        "default": 0
+                                    },
+                                    "translateZ": {
+                                        "type": "integer",
+                                        "description": "发射器Z轴位置偏移大小",
+                                        "default": 0
+                                    },
+                                    "scaleX": {
+                                        "type": "integer",
+                                        "description": "发射器X轴缩放大小",
+                                        "default": 1
+                                    },
+                                    "scaleY": {
+                                        "type": "integer",
+                                        "description": "发射器Y轴缩放大小",
+                                        "default": 1
+                                    },
+                                    "scaleZ": {
+                                        "type": "integer",
+                                        "description": "发射器Z轴缩放大小",
+                                        "default": 1
+                                    },
+                                    "heading": {
+                                        "type": "integer",
+                                        "description": "发射器偏航角大小",
+                                        "default": 0
+                                    },
+                                    "pitch": {
+                                        "type": "integer",
+                                        "description": "发射器俯仰角大小",
+                                        "default": 0
+                                    },
+                                    "roll": {
+                                        "type": "integer",
+                                        "description": "发射器滚转角大小",
+                                        "default": 0
+                                    },
+                                    "loop": {
+                                        "type": "boolean",
+                                        "description": "是否循环发射",
+                                        "default": true
+                                    },
+                                    "lifetime": {
+                                        "type": "integer",
+                                        "description": "生命周期",
+                                        "default": 60
+                                    },
+                                    "emissionRate": {
+                                        "type": "integer",
+                                        "description": "发射速率",
+                                        "default": 5
+                                    },
+                                    "startScale": {
+                                        "type": "integer",
+                                        "description": "毁伤效果开始放大倍数",
+                                        "default": 1
+                                    },
+                                    "endScale": {
+                                        "type": "integer",
+                                        "description": "毁伤效果结束放大倍数",
+                                        "default": 5
+                                    },
+                                    "startColor": {
+                                        "type": "string",
+                                        "description": "毁伤效果开始颜色",
+                                        "default": "rgb(255,255,255)"
+                                    },
+                                    "endColor": {
+                                        "type": "string",
+                                        "description": "毁伤效果结束颜色",
+                                        "default": "rgb(128,128,128)"
+                                    },
+                                    "minimumImageSize": {
+                                        "type": "integer",
+                                        "description": "毁伤效果最小尺寸",
+                                        "default": 20
+                                    },
+                                    "maximumImageSize": {
+                                        "type": "integer",
+                                        "description": "毁伤效果最大尺寸",
+                                        "default": 20
+                                    },
+                                    "minimumSpeed": {
+                                        "type": "integer",
+                                        "description": "毁伤效果最小速度",
+                                        "default": 1
+                                    },
+                                    "maximumSpeed": {
+                                        "type": "integer",
+                                        "description": "毁伤效果最大速度",
+                                        "default": 5
+                                    },
+                                    "minimumParticleLife": {
+                                        "type": "integer",
+                                        "description": "毁伤效果最小生命周期",
+                                        "default": 1
+                                    },
+                                    "maximumParticleLife": {
+                                        "type": "integer",
+                                        "description": "毁伤效果最大生命周期",
+                                        "default": 1
+                                    },
+                                    "bursts": {
+                                        "type": "array",
+                                        "default": []
+                                    },
+                                    "modelHeading": {
+                                        "type": "integer",
+                                        "description": "模型偏航角大小",
+                                        "default": 0
+                                    },
+                                    "modelPitch": {
+                                        "type": "integer",
+                                        "description": "模型俯仰角角大小",
+                                        "default": 0
+                                    },
+                                    "modelRoll": {
+                                        "type": "integer",
+                                        "description": "模型滚转角大小",
+                                        "default": 0
+                                    },
+                                    "showMarkPoint": {
+                                        "type": "boolean",
+                                        "description": "是否显示标记点",
+                                        "default": true
+                                    },
+                                    "events": {
+                                        "type": "array",
+                                        "description": "模型的事件列表"
+                                    },
+                                    "domain": {
+                                        "type": "string",
+                                        "description": "所属域",
+                                        "enum": ["land","sea","air"]
+                                    },
+                                    "enablePatrol": {
+                                        "type": "boolean",
+                                        "description": "是否开启巡逻",
+                                        "default": false
+                                    },
+                                    "markerImage": {
+                                        "type": "string",
+                                        "format": "uri",
+                                        "default": "http://192.168.0.5:50009/img/icons/enties/car.svg",
+                                        "description": "标记图片"
+                                    },
+                                    "objId": {
+                                        "type": "string",
+                                        "description": "对象ID"
+                                    },
+                                    "type": {
+                                        "type": "string",
+                                        "description": "类型",
+                                        "enum": ["car","boat","fly","satelite","missile","junb","relationLine"],
+                                        "default": "car"
+                                    },
+                                    "modelId": {
+                                        "type": "string",
+                                        "description": "模型ID"
+                                    },
+                                    "_dragType": {
+                                        "type": "string",
+                                        "default": "model"
+                                    },
+                                    "color": {
+                                        "type": "string",
+                                        "description": "渲染颜色",
+                                        "default": "rgb(255,0,0)"
+                                    }
+                                }
+                            }
+                        }
+                    }
